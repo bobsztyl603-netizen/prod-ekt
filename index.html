@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cup 2026 - Super Hub</title>
+<style>
+  body { margin: 0; padding: 0; background: #070913; color: #fff; font-family: sans-serif; text-align: center; background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px), radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px); background-size: 550px 550px, 350px 350px; background-position: 0 0, 40px 60px; animation: stars 60s linear infinite; }
+  @keyframes stars { from { background-position: 0 0, 40px 60px; } to { background-position: 550px 550px, 590px 610px; } }
+  .autor-box { background: linear-gradient(45deg, #ff007f, #7f00ff); padding: 15px; margin: 20px auto; width: 85%; border-radius: 10px; box-shadow: 0 0 15px #ff007f; font-weight: bold; font-size: 18px; text-shadow: 0 0 5px #fff; }
+  h1 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff; margin: 20px 0; font-size: 26px; }
+  .sekcja { background: rgba(17, 20, 36, 0.9); border: 2px solid #00f0ff; border-radius: 12px; margin: 15px auto; padding: 15px; width: 85%; box-shadow: 0 0 10px rgba(0,240,255,0.2); backdrop-filter: blur(5px); }
+  h3 { margin: 0 0 10px 0; color: #00f0ff; font-size: 18px; }
+  input { width: 80%; padding: 8px; margin: 5px 0; background: #1b1f38; border: 1px solid #00f0ff; color: #fff; border-radius: 5px; text-align: center; }
+  button { background: #00f0ff; color: #000; border: none; padding: 10px 20px; font-weight: bold; border-radius: 5px; margin-top: 5px; width: 85%; transition: 0.2s; }
+  button:active { transform: scale(0.95); }
+  #wynik { font-size: 20px; color: #ff007f; font-weight: bold; margin-top: 10px; text-shadow: 0 0 5px #ff007f; }
+  ul { text-align: left; margin: 0; padding-left: 20px; }
+  li { margin: 8px 0; line-height: 1.4; }
+  .quiz-btn { background: #1b1f38; color: #00f0ff; border: 1px solid #00f0ff; margin: 5px; width: 40%; padding: 8px; }
+  #quiz-wynik { font-weight: bold; margin-top: 10px; }
+  #odliczanie { font-size: 18px; font-weight: bold; color: #ffea00; text-shadow: 0 0 5px #ffea00; }
+</style>
+</head>
+<body>
+
+  <h1>&#9917; WORLD CUP 2026 HUB &#9917;</h1>
+  
+  <div class="autor-box">
+    PROJEKT WYKONANY PRZEZE MNIE!
+  </div>
+
+  <div class="sekcja">
+    <h3>&#128336; Odliczanie do Mundialu 2026</h3>
+    <div id="odliczanie">Ładowanie licznika...</div>
+  </div>
+
+  <div class="sekcja">
+    <h3>&#128293; Ciekawostki turnieju</h3>
+    <ul>
+      <li>A&zdot; 48 dru&zdot;yn we&zacute;mie udzia&lstrok; w turnieju g&lstrok;&oacute;wnym!</li>
+      <li>Trzej gospodarze turnieju: USA, Kanada oraz Meksyk.</li>
+      <li>Pierwszy raz w historii zobaczymy a&zdot; 12 grup po 4 zespo&lstrok;y!</li>
+    </ul>
+  </div>
+
+  <div class="sekcja">
+    <h3>&#127918; Ekspresowy Symulator Meczu</h3>
+    <input type="text" id="druzyna1" placeholder="Wpisz pierwszą drużynę">
+    <input type="text" id="druzyna2" placeholder="Wpisz drugą drużynę">
+    <button onclick="symulujMecz()">LOSUJ WYNIK SPOTKANIA</button>
+    <div id="wynik">...</div>
+  </div>
+
+  <div class="sekcja">
+    <h3>&#129300; Quiz Kibica: Gdzie odbędzie się finał?</h3>
+    <button class="quiz-btn" onclick="sprawdzQuiz(false)">Meksyk</button>
+    <button class="quiz-btn" onclick="sprawdzQuiz(true)">Nowy Jork</button>
+    <div id="quiz-wynik"></div>
+  </div>
+
+<script>
+  // Twój sprawdzony symulator meczu (nienaruszony)
+  function symulujMecz() {
+    var d1 = document.getElementById('druzyna1').value || "Gospodarze";
+    var d2 = document.getElementById('druzyna2').value || "Goście";
+    var g1 = Math.floor(Math.random() * 5);
+    var g2 = Math.floor(Math.random() * 5);
+    document.getElementById('wynik').innerHTML = "&#127937; " + d1 + " " + g1 + " : " + g2 + " " + d2;
+  }
+
+  // Funkcja do obsługi nowego quizu
+  function sprawdzQuiz(poprawna) {
+    var qw = document.getElementById('quiz-wynik');
+    if(poprawna) {
+      qw.innerHTML = "<span style='color: #00ff00;'>&#10004; Dobrze! Finał odbędzie się na MetLife Stadium w Nowym Jorku!</span>";
+    } else {
+      qw.innerHTML = "<span style='color: #ff0000;'>&#10060; Zła odpowiedź. Spróbuj jeszcze raz!</span>";
+    }
+  }
+
+  // Funkcja do odliczania czasu na żywo
+  function odliczaj() {
+    var dataMundialu = new Date("Jun 11, 2026 18:00:00").getTime();
+    var teraz = new Date().getTime();
+    var roznica = dataMundialu - teraz;
+    
+    var dni = Math.floor(roznica / (1000 * 60 * 60 * 24));
+    var godziny = Math.floor((roznica % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minuty = Math.floor((roznica % (1000 * 60 * 60)) / (1000 * 60));
+    var sekundy = Math.floor((roznica % (1000 * 60)) / 1000);
+    
+    document.getElementById("odliczanie").innerHTML = dni + " dni " + godziny + "g " + minuty + "m " + sekundy + "s";
+  }
+  setInterval(odliczaj, 1000);
+</script>
+
+</body>
+</html>
